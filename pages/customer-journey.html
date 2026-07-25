@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priya's Journey — Personal Loan LOS + LMS — Demo</title>
+<meta name="description" content="A vertical scroll-story of Priya Sharma's personal loan journey, from application to disbursement and beyond.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3c8d'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/customer-journey.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="topbar-brand" href="../index.html#/dashboard">
+    <span class="logo-mark">◆</span>
+    <span>Personal Loan LOS + LMS</span>
+  </a>
+  <nav class="topbar-nav" id="topbarNav">
+    <a href="../index.html#/dashboard" data-route="dashboard">Home</a>
+    <a href="../index.html#/clients" data-route="clients">Clients</a>
+    <a href="../index.html#/applications" data-route="applications">Loan Applications</a>
+    <a href="../index.html#/accounts" data-route="accounts">Loan Accounts</a>
+    <a href="../index.html#/products" data-route="products">Products</a>
+    <a href="client-perspective.html" data-route="client-perspective">Client Perspective</a>
+    <a href="customer-journey.html" data-route="customer-journey" class="active">Customer Journey</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="topbar-user">
+      <div class="avatar-circle">AK</div>
+      <span>Abhilash K</span>
+    </div>
+  </div>
+</header>
+
+<div class="cj-progress-track"><div class="cj-progress-fill" id="cjProgressFill"></div></div>
+
+<nav class="cj-dotnav" id="cjDotNav" aria-label="Journey stage navigation">
+  <div class="cj-dotnav-count" id="cjDotCount">1 / 10</div>
+</nav>
+
+<main class="cj-root">
+
+  <!-- 0. Hero -->
+  <section class="cj-section centered" id="stage-hero" data-stage-label="Meet Priya">
+    <div class="cj-hero-bg"></div>
+    <div class="cj-section-inner" style="position:relative; z-index:1">
+      <div class="cj-reveal">
+        <div class="cj-hero-avatar">
+          PS
+          <div class="cj-hero-goal-chip">🏠 <span class="amt">₹1,00,000</span>&nbsp;· Home Renovation</div>
+        </div>
+        <div class="cj-hero-name">PRIYA SHARMA, 34 · PUNE</div>
+      </div>
+      <h1 class="cj-headline cj-reveal cj-reveal-delay-1">Meet Priya. She's finally <em>renovating the kitchen.</em></h1>
+      <p class="cj-body cj-reveal cj-reveal-delay-2" style="margin-left:auto;margin-right:auto">
+        Priya's been putting it off for two years. This time, she's applying for a personal loan —
+        and about to find out just how far the experience has come. Follow along as she goes from
+        "let's see" to money in her account.
+      </p>
+    </div>
+  </section>
+
+  <!-- 1. Apply -->
+  <section class="cj-section" id="stage-apply" data-stage-label="Apply">
+    <div class="cj-section-inner">
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">1</span> Apply</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">She opens the app and just <em>starts typing.</em></h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          Name, mobile number, a few basics — that's it. No paperwork, no branch visit. Priya's
+          DSA agent helps her along, but she could just as easily have done this herself from her couch.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-emotion-tag">💭 Hopeful, a little unsure</span>
+        </div>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.1 · Client / Application Generation</span>
+        </div>
+      </div>
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-mock-phone">
+          <div class="cj-timer-chip">⏱ ~2 minutes</div>
+          <div class="cj-mock-field">NAME<br><span class="val">Priya Sharma</span></div>
+          <div class="cj-mock-field">MOBILE NUMBER<br><span class="val">+91 98765 43210</span></div>
+          <div class="cj-mock-field">LOAN AMOUNT<br><span class="val">₹1,00,000</span></div>
+          <div class="cj-mock-btn">Continue →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Verify -->
+  <section class="cj-section reverse" id="stage-verify" data-stage-label="Verify">
+    <div class="cj-section-inner">
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-verify-steps">
+          <div class="cj-verify-step">
+            <div class="cj-verify-icon">📱</div>
+            <div><div class="cj-verify-text-title">Mobile OTP</div><div class="cj-verify-text-sub">Sent instantly, verified in one tap</div></div>
+            <div class="cj-verify-check">✓</div>
+          </div>
+          <div class="cj-verify-step">
+            <div class="cj-verify-icon">✉️</div>
+            <div><div class="cj-verify-text-title">Email OTP</div><div class="cj-verify-text-sub">Quick confirmation link</div></div>
+            <div class="cj-verify-check">✓</div>
+          </div>
+          <div class="cj-verify-step">
+            <div class="cj-verify-icon">🤳</div>
+            <div><div class="cj-verify-text-title">Selfie Check</div><div class="cj-verify-text-sub">A quick liveliness scan</div></div>
+            <div class="cj-verify-check">✓</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">2</span> Verify</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">Three taps, and the system knows it's <em>really her.</em></h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          A mobile OTP, an email link, and a quick selfie. It feels almost too easy — no forms to sign,
+          no documents to scan. Just a phone, a face, and a few seconds.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-emotion-tag">⚡ Effortless</span>
+        </div>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.1 · OTP Auth + Selfie Liveliness (Karza)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tell Us About Yourself -->
+  <section class="cj-section" id="stage-tellus" data-stage-label="Tell Us About Her">
+    <div class="cj-section-inner">
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">3</span> Tell Us About Yourself</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">Getting to know Priya — <em>not filling out forms.</em></h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          Where she lives, where she works, who to reach if needed. It's framed less like paperwork
+          and more like a conversation — each answer just fills in another line of her profile.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.3 · Family &amp; Reference</span>
+          <span class="cj-tech-pill">Step 5.4 · Address Details</span>
+          <span class="cj-tech-pill">Step 5.6 · Employment Details</span>
+        </div>
+      </div>
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-profile-card">
+          <div class="cj-profile-row"><span class="ico">🏡</span><div><div class="label">Address</div><div class="value">Baner Road, Pune</div></div></div>
+          <div class="cj-profile-row"><span class="ico">💼</span><div><div class="label">Employer</div><div class="value">Nimbus Technologies</div></div></div>
+          <div class="cj-profile-row"><span class="ico">👪</span><div><div class="label">Reference</div><div class="value">Sneha (Sister)</div></div></div>
+          <div class="cj-profile-row"><span class="ico">📎</span><div><div class="label">Status</div><div class="value">Profile 100% complete</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Instant KYC -->
+  <section class="cj-section reverse" id="stage-kyc" data-stage-label="Instant KYC">
+    <div class="cj-section-inner">
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-kyc-burst">
+          <div class="cj-kyc-ring"></div>
+          <span class="bolt">⚡</span>
+          <div class="cj-kyc-badge">Verified in seconds</div>
+        </div>
+      </div>
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">4</span> Instant KYC</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">One Aadhaar OTP, and — <em>wow, that was fast.</em></h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          Priya braces for the usual identity-verification slog. Instead, she enters an OTP sent to
+          her Aadhaar-linked number, and her identity is confirmed before she's even set her phone down.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-emotion-tag">✨ Delighted surprise</span>
+        </div>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.5 · Digital KYC – Aadhaar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Behind the Scenes -->
+  <section class="cj-section centered muted" id="stage-behind" data-stage-label="Behind the Scenes">
+    <div class="cj-section-inner">
+      <div class="cj-eyebrow cj-reveal" style="justify-content:center"><span class="cj-eyebrow-num">5</span> Behind the Scenes</div>
+      <h2 class="cj-headline cj-reveal cj-reveal-delay-1">While she waits a moment, <em>we're quietly checking.</em></h2>
+      <p class="cj-body cj-reveal cj-reveal-delay-2">
+        Priya doesn't see any of this — she just sees a small loading spinner. Behind it, her bank
+        statements and credit history are being reviewed to make sure the offer she gets is one she can comfortably repay.
+      </p>
+      <div class="cj-visual cj-reveal cj-reveal-delay-2">
+        <div class="cj-scan-card">
+          <div class="cj-scan-row"><span class="cj-scan-dot"></span> Reviewing bank statements…</div>
+          <div class="cj-scan-row"><span class="cj-scan-dot"></span> Checking credit history…</div>
+          <div class="cj-scan-row"><span class="cj-scan-dot"></span> Preparing her offer…</div>
+        </div>
+      </div>
+      <div class="cj-reveal cj-reveal-delay-2">
+        <span class="cj-tech-pill">Steps 5.8–5.9 · Bank Statement Analysis</span>
+        <span class="cj-tech-pill">Step 5.10 · Bureau Pull (Experian)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Her Offer -->
+  <section class="cj-section" id="stage-offer" data-stage-label="Her Offer">
+    <div class="cj-section-inner">
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">6</span> Her Offer</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">And there it is — <em>one clear offer.</em></h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          No confusing fine print, no comparing three different rate cards. Just one number she can
+          say yes to.
+        </p>
+        <p class="cj-body cj-reveal cj-reveal-delay-2" style="font-size:13px; color:var(--cj-ink-faint); border-left:2px solid var(--cj-primary-light); padding-left:14px">
+          Even on a Co-Lending loan — funded behind the scenes by two lenders — Priya would still see
+          just this one simple offer. She never sees the complexity underneath.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.11 · Score Card &amp; Loan Offer</span>
+        </div>
+      </div>
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-offer-card">
+          <div class="cj-offer-label">Your Loan Offer</div>
+          <div class="cj-offer-amount">₹1,00,000</div>
+          <div class="cj-offer-grid">
+            <div><div class="cj-offer-stat-label">Tenure</div><div class="cj-offer-stat-value">12 Months</div></div>
+            <div><div class="cj-offer-stat-label">Interest Rate</div><div class="cj-offer-stat-value">13.5% p.a.</div></div>
+            <div><div class="cj-offer-stat-label">Monthly EMI</div><div class="cj-offer-stat-value">₹8,930</div></div>
+            <div><div class="cj-offer-stat-label">Processing Fee</div><div class="cj-offer-stat-value">₹1,000</div></div>
+          </div>
+          <div class="cj-offer-note">Pre-approved based on her profile — no negotiation, no back-and-forth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sign & Set Up -->
+  <section class="cj-section reverse" id="stage-sign" data-stage-label="Sign &amp; Set Up">
+    <div class="cj-section-inner">
+      <div class="cj-visual cj-reveal cj-reveal-delay-1">
+        <div class="cj-checklist">
+          <div class="cj-checklist-item">
+            <div class="cj-checklist-num">1</div>
+            <div><div class="cj-checklist-title">e-Sign the agreement</div><div class="cj-checklist-sub">Aadhaar OTP, right on her phone</div></div>
+          </div>
+          <div class="cj-checklist-item">
+            <div class="cj-checklist-num">2</div>
+            <div><div class="cj-checklist-title">Confirm her bank account</div><div class="cj-checklist-sub">A quick, automatic check</div></div>
+          </div>
+          <div class="cj-checklist-item">
+            <div class="cj-checklist-num">3</div>
+            <div><div class="cj-checklist-title">Set up auto-debit</div><div class="cj-checklist-sub">So she never has to remember EMI day</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cj-eyebrow cj-reveal"><span class="cj-eyebrow-num">7</span> Sign &amp; Set Up</div>
+        <h2 class="cj-headline cj-reveal cj-reveal-delay-1">Just <em>a few last steps</em> before it's official.</h2>
+        <p class="cj-body cj-reveal cj-reveal-delay-2">
+          She signs digitally, confirms the account her money will land in, and sets up auto-pay for
+          her EMIs — so future-Priya never has to think about due dates.
+        </p>
+        <div class="cj-reveal cj-reveal-delay-2">
+          <span class="cj-tech-pill">Step 5.15 · e-Sign (Digio)</span>
+          <span class="cj-tech-pill">Step 5.16 · Bank Verification</span>
+          <span class="cj-tech-pill">Step 5.17 · e-NACH Registration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Money In Her Account — emotional peak -->
+  <section class="cj-section centered celebrate" id="stage-money" data-stage-label="Money In Her Account">
+    <div class="cj-confetti" aria-hidden="true">
+      <span style="left:8%; top:0; background:var(--cj-accent); animation-delay:0s"></span>
+      <span style="left:22%; top:0; background:var(--cj-primary); animation-delay:0.4s"></span>
+      <span style="left:38%; top:0; background:#fff; animation-delay:0.9s"></span>
+      <span style="left:54%; top:0; background:var(--cj-accent); animation-delay:0.2s"></span>
+      <span style="left:68%; top:0; background:var(--cj-primary); animation-delay:1.2s"></span>
+      <span style="left:80%; top:0; background:#fff; animation-delay:0.6s"></span>
+      <span style="left:92%; top:0; background:var(--cj-accent); animation-delay:1.5s"></span>
+    </div>
+    <div class="cj-section-inner" style="position:relative">
+      <div class="cj-eyebrow cj-reveal" style="justify-content:center"><span class="cj-eyebrow-num">8</span> The Big Moment</div>
+      <h2 class="cj-headline cj-reveal cj-reveal-delay-1">Her phone buzzes. <em>It's in her account.</em></h2>
+      <div class="cj-reveal cj-reveal-delay-2">
+        <div class="cj-celebrate-amount">₹1,00,000</div>
+        <div class="cj-celebrate-sub">Disbursed to Priya's account · 20 Mar 2026</div>
+      </div>
+      <p class="cj-body cj-reveal cj-reveal-delay-2" style="margin-left:auto;margin-right:auto;margin-top:22px;color:rgba(255,255,255,0.78)">
+        No trip to a branch. No waiting days for a cheque to clear. Just a notification — and the
+        kitchen renovation is finally happening.
+      </p>
+      <div class="cj-reveal cj-reveal-delay-2">
+        <span class="cj-tech-pill" style="border-color:rgba(255,255,255,0.25); color:rgba(255,255,255,0.75); background:rgba(255,255,255,0.08)">Step 5.18 · Disbursement (Kotak Bank)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Life With the Loan -->
+  <section class="cj-section centered" id="stage-life" data-stage-label="Life With the Loan">
+    <div class="cj-section-inner">
+      <div class="cj-eyebrow cj-reveal" style="justify-content:center"><span class="cj-eyebrow-num">9</span> Life With the Loan</div>
+      <h2 class="cj-headline cj-reveal cj-reveal-delay-1">And then — it just <em>fades into the background.</em></h2>
+      <p class="cj-body cj-reveal cj-reveal-delay-2">
+        The EMI leaves quietly every month, right on schedule. A friendly reminder lands a few days
+        before, and if life ever throws a curveball, Priya knows her options.
+      </p>
+      <div class="cj-visual cj-reveal cj-reveal-delay-2">
+        <div class="cj-life-grid">
+          <div class="cj-life-item"><div class="cj-life-icon">🔔</div><div class="cj-life-title">EMI Reminders</div><div class="cj-life-sub">A nudge a few days before, every time</div></div>
+          <div class="cj-life-item"><div class="cj-life-icon">🔄</div><div class="cj-life-title">Auto-Debit</div><div class="cj-life-sub">One less thing to remember</div></div>
+          <div class="cj-life-item"><div class="cj-life-icon">💸</div><div class="cj-life-title">Part-Payment</div><div class="cj-life-sub">Pay down extra, anytime after 3 EMIs</div></div>
+          <div class="cj-life-item"><div class="cj-life-icon">🏁</div><div class="cj-life-title">Foreclosure</div><div class="cj-life-sub">Close it early, whenever she's ready</div></div>
+        </div>
+      </div>
+      <div class="cj-reveal cj-reveal-delay-2">
+        <span class="cj-tech-pill">LMS · EMI Billing, Repayment, Part-Payment, Foreclosure</span>
+      </div>
+      <div class="cj-reveal cj-reveal-delay-2" style="margin-top:8px">
+        <a class="cj-closing-cta" href="../index.html#/dashboard">See how it looks from the platform side →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="cj-footer-note">Priya Sharma is a fictional persona — this story illustrates the product experience, not a real customer.</div>
+
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.cj-section'));
+  var progressFill = document.getElementById('cjProgressFill');
+  var dotNav = document.getElementById('cjDotNav');
+  var dotCount = document.getElementById('cjDotCount');
+  var total = sections.length;
+
+  // Build dot navigation
+  var dots = sections.map(function (section, i) {
+    var btn = document.createElement('button');
+    btn.className = 'cj-dot';
+    btn.setAttribute('aria-label', 'Jump to stage ' + (i + 1) + ': ' + section.dataset.stageLabel);
+    var label = document.createElement('span');
+    label.className = 'cj-dot-label';
+    label.textContent = (i + 1) + '. ' + section.dataset.stageLabel;
+    btn.appendChild(label);
+    btn.addEventListener('click', function () {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    dotNav.appendChild(btn);
+    return btn;
+  });
+
+  function setActive(index) {
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === index); });
+    dotCount.textContent = (index + 1) + ' / ' + total;
+  }
+  setActive(0);
+
+  // Scroll progress bar
+  function onScroll() {
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
+    progressFill.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Active-section tracking + reveal-on-scroll
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var idx = sections.indexOf(entry.target);
+        if (idx !== -1) setActive(idx);
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(function (s) { sectionObserver.observe(s); });
+
+  var revealEls = document.querySelectorAll('.cj-reveal');
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  revealEls.forEach(function (el) { revealObserver.observe(el); });
+})();
+</script>
+
+</body>
+</html>

@@ -30,6 +30,7 @@ index.html              SPA shell: topbar + #app mount point, loads all scripts
 css/
   styles.css             Design system: tokens, layout, cards, tables, tabs, pills, buttons
   swimlane.css            Swimlane diagram grid system (used by pages/client-perspective.html)
+  customer-journey.css    Warm consumer-facing palette + scroll-story system (used by pages/customer-journey.html)
 js/
   utils.js                Formatting helpers (currency, dates), seeded RNG + name pools, SVG circular gauge, escapeHtml
   data.js                  Fictional dataset: clients, applications, loan accounts, product config, schedule/ledger generators
@@ -42,6 +43,7 @@ js/
     products.js               Loan Product Configuration reference screen (Sole vs Co-Lending)
 pages/
   client-perspective.html   Standalone page: Client Perspective swimlane diagram (own URL, not part of the SPA)
+  customer-journey.html     Standalone page: End Customer Journey scroll-story (own URL, not part of the SPA)
 ```
 
 Note: `pages/` (repo root) holds standalone multi-page HTML files like this one; `js/pages/`
@@ -69,7 +71,7 @@ recommended so hash routing and relative paths behave exactly as they will on Gi
 
 ## Navigating the app
 
-The persistent top bar has six links:
+The persistent top bar has seven links:
 
 - **Home** — Dashboard with key counts (applications, active loans, pending reviews,
   overdue accounts) and quick-access widgets (recent applications, stage breakdown,
@@ -99,17 +101,31 @@ The persistent top bar has six links:
 - **Client Perspective** — a standalone page (`pages/client-perspective.html`, its own
   shareable URL, not part of the SPA) showing a swimlane diagram of the Co-Lending journey
   across four lanes: Customer/DSA Agent, Muffin NBFC (LOS owner + primary underwriting),
-  ABC Bank (co-lending partner, 80% funder), and Credit Reviewer(s). It plots the dual
-  Internal Dedupe check, the delegated-approval decision diamond (the visual focal point —
-  branches to a Muffin-only reviewer approval or escalates into an ABC Bank reviewer
-  approval), the merged Disbursement step (two funding legs into a pooled account), and a
-  distinctly styled "always joint sign-off" cluster for Reschedule/Write-off/Settlement
+  ABC Bank (co-lending partner, 80% funder), and Credit Reviewer(s). Internal Dedupe runs
+  right after Application Initiated (per FSD 5.2). The delegated-approval decision diamond
+  is the visual focal point — it branches to a Muffin-only reviewer approval, or escalates
+  into a **joint** Muffin + ABC Bank reviewer sign-off (per FSD 5.12 — both reviewers, not
+  ABC alone) — plus the merged Disbursement step (two funding legs into a pooled account),
+  and a distinctly styled "always joint sign-off" cluster for Reschedule/Write-off/Settlement
   that spans both lender lanes regardless of loan amount. Built as a hand-coded CSS Grid
   (no diagram library) so it's horizontally scrollable and pixel-editable; a legend at the
   bottom explains the lane tints, the decision diamond, and the joint-approval styling.
-  This is one of three "journey perspective" views of the same product: the SPA above
-  *is* the SaaS/Platform Perspective, this new page is the Client Perspective, and an
-  End Customer Journey page is planned next.
+- **Customer Journey** — a standalone page (`pages/customer-journey.html`, its own
+  shareable URL, not part of the SPA) telling Priya Sharma's loan journey as a vertical
+  scroll-story, from "Meet Priya" through Apply, Verify, KYC, a quiet "Behind the Scenes"
+  beat, Her Offer, Sign & Set Up, the disbursement "Money In Her Account" emotional peak,
+  and a reassuring "Life With the Loan" close. Deliberately breaks from the ops-tool visual
+  language below the shared top bar — a warm palette (coral/gold on cream), an editorial
+  display typeface (Fraunces), CSS-only illustrations/mockup cards, and IntersectionObserver-
+  driven fade-up reveals (vanilla JS, no animation libraries, respects
+  `prefers-reduced-motion`). Includes a top scroll-progress bar and a clickable side dot-nav
+  ("N / 10") that tracks the active stage. Each stage carries a small "behind the curtain"
+  pill (e.g. "Step 5.5 · Digital KYC") linking back to the same FSD step names used on the
+  Application Detail page, for readers who've seen the other two perspectives.
+
+These are the three "journey perspective" views of the same product: the SPA above *is*
+the SaaS/Platform Perspective, `client-perspective.html` is the Client Perspective, and
+`customer-journey.html` is the End Customer Journey.
 
 Every list also mixes Sole and Co-Lending records, and every loan-application/loan-account
 status (In Progress, Rejected, Disbursed / Active, Overdue at various DPD buckets, Closed,
