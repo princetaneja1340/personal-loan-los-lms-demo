@@ -40,6 +40,5 @@ function renderRoute() {
   }
 }
 
-document.getElementById('brandLink').addEventListener('click', () => navigate('#/dashboard'));
 window.addEventListener('hashchange', renderRoute);
 window.addEventListener('DOMContentLoaded', renderRoute);
