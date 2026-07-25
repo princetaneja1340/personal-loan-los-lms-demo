@@ -86,7 +86,9 @@ button { font-family: inherit; }
   margin-right: 36px;
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
 }
+.topbar-brand:hover { text-decoration: none; color: #fff; }
 
 .topbar-brand .logo-mark {
   width: 28px;

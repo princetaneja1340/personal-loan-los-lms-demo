@@ -26,9 +26,10 @@ remaining a fully static site that deploys as-is to GitHub Pages.
 ## Folder structure
 
 ```
-index.html              Shell: topbar + #app mount point, loads all scripts
+index.html              SPA shell: topbar + #app mount point, loads all scripts
 css/
   styles.css             Design system: tokens, layout, cards, tables, tabs, pills, buttons
+  swimlane.css            Swimlane diagram grid system (used by pages/client-perspective.html)
 js/
   utils.js                Formatting helpers (currency, dates), seeded RNG + name pools, SVG circular gauge, escapeHtml
   data.js                  Fictional dataset: clients, applications, loan accounts, product config, schedule/ledger generators
@@ -39,7 +40,12 @@ js/
     applications.js          Loan Applications list + Application detail (18-step LOS journey)
     accounts.js               Loan Accounts list + Loan Account detail (LMS servicing modules)
     products.js               Loan Product Configuration reference screen (Sole vs Co-Lending)
+pages/
+  client-perspective.html   Standalone page: Client Perspective swimlane diagram (own URL, not part of the SPA)
 ```
+
+Note: `pages/` (repo root) holds standalone multi-page HTML files like this one; `js/pages/`
+holds the JS render modules for the SPA's routes — same word, different purpose, don't confuse them.
 
 ## Running it locally
 
@@ -63,7 +69,7 @@ recommended so hash routing and relative paths behave exactly as they will on Gi
 
 ## Navigating the app
 
-The persistent top bar has five links:
+The persistent top bar has six links:
 
 - **Home** — Dashboard with key counts (applications, active loans, pending reviews,
   overdue accounts) and quick-access widgets (recent applications, stage breakdown,
@@ -90,6 +96,20 @@ The persistent top bar has five links:
 - **Products** — the Sole Lending vs Co-Lending Loan Product configuration (amounts,
   tenure, ROI, charges, penalty, repayment strategy, foreclosure/settlement terms, NPA
   bucketing, EMI due-date window, grace period, etc.), per FSD Section 3.
+- **Client Perspective** — a standalone page (`pages/client-perspective.html`, its own
+  shareable URL, not part of the SPA) showing a swimlane diagram of the Co-Lending journey
+  across four lanes: Customer/DSA Agent, Muffin NBFC (LOS owner + primary underwriting),
+  ABC Bank (co-lending partner, 80% funder), and Credit Reviewer(s). It plots the dual
+  Internal Dedupe check, the delegated-approval decision diamond (the visual focal point —
+  branches to a Muffin-only reviewer approval or escalates into an ABC Bank reviewer
+  approval), the merged Disbursement step (two funding legs into a pooled account), and a
+  distinctly styled "always joint sign-off" cluster for Reschedule/Write-off/Settlement
+  that spans both lender lanes regardless of loan amount. Built as a hand-coded CSS Grid
+  (no diagram library) so it's horizontally scrollable and pixel-editable; a legend at the
+  bottom explains the lane tints, the decision diamond, and the joint-approval styling.
+  This is one of three "journey perspective" views of the same product: the SPA above
+  *is* the SaaS/Platform Perspective, this new page is the Client Perspective, and an
+  End Customer Journey page is planned next.
 
 Every list also mixes Sole and Co-Lending records, and every loan-application/loan-account
 status (In Progress, Rejected, Disbursed / Active, Overdue at various DPD buckets, Closed,
