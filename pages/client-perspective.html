@@ -42,217 +42,282 @@
     <div class="page-subtitle">
       How the Personal Loan journey flows between the two lenders — <b>Muffin NBFC</b> (operates the LOS and
       leads primary underwriting) and <b>ABC Bank</b> (co-lending partner, 80% funder) — and where the
-      customer/DSA agent and credit reviewers sit in that flow. Scroll horizontally to see the full journey.
+      customer/DSA agent and credit reviewers sit in that flow. ABC Bank runs its own separate
+      Core Banking/LMS system, kept in sync via API at every key event. Scroll horizontally to see the full journey.
     </div>
   </div>
 
-  <div class="swimlane-scroll">
-    <div class="swimlane-grid">
-      <!-- Lane background tints -->
-      <div class="lane-bg lane-bg-customer" style="grid-row:1/2"></div>
-      <div class="lane-bg lane-bg-muffin" style="grid-row:3/4"></div>
-      <div class="lane-bg lane-bg-abc" style="grid-row:5/6"></div>
-      <div class="lane-bg lane-bg-reviewer" style="grid-row:7/8"></div>
+  <div class="swimlane-progress-track"><div class="swimlane-progress-fill" id="swimlaneProgressFill"></div></div>
 
-      <!-- Lane labels -->
-      <div class="lane-label lane-bg-customer" style="grid-row:1/2">
-        <span class="lane-icon">🧑‍💼</span>
-        Customer / DSA Agent
-      </div>
-      <div class="lane-label lane-bg-muffin" style="grid-row:3/4">
-        <span class="lane-icon">🟣</span>
-        Muffin NBFC
-        <span class="lane-sub">LOS Owner + Primary Underwriting</span>
-      </div>
-      <div class="lane-label lane-bg-abc" style="grid-row:5/6">
-        <span class="lane-icon">🔵</span>
-        ABC Bank
-        <span class="lane-sub">Co-Lending Partner (80% Funder)</span>
-      </div>
-      <div class="lane-label lane-bg-reviewer" style="grid-row:7/8">
-        <span class="lane-icon">🧑‍⚖️</span>
-        Credit Reviewer(s)
-      </div>
+  <div class="swimlane-scroll-wrap">
+    <div class="swimlane-fade-edge left" id="fadeLeft"></div>
+    <div class="swimlane-fade-edge right visible" id="fadeRight"></div>
+    <div class="swimlane-scroll" id="swimlaneScroll">
+      <div class="swimlane-grid">
+        <!-- Lane background tints -->
+        <div class="lane-bg lane-bg-customer" style="grid-row:1/2"></div>
+        <div class="lane-bg lane-bg-muffin" style="grid-row:3/4"></div>
+        <div class="lane-bg lane-bg-abc" style="grid-row:5/6"></div>
+        <div class="lane-bg lane-bg-reviewer" style="grid-row:7/8"></div>
+        <div class="lane-bg-sync" style="grid-row:8/9; grid-column:26/33"></div>
 
-      <!-- Stage 1: Application Initiated (Customer) -->
-      <div class="sw-cell" style="grid-row:1/2; grid-column:2/3">
-        <div class="flow-box flow-box--customer">
-          <div class="flow-box-title">Application Initiated</div>
-          <div class="flow-box-sub">Customer applies via agent-assisted app or self-serve web/app</div>
+        <!-- Lane labels -->
+        <div class="lane-label lane-bg-customer" style="grid-row:1/2">
+          <span class="lane-icon">🧑‍💼</span>
+          Customer / DSA Agent
         </div>
-      </div>
-      <div class="connector-v" style="grid-row:2/3; grid-column:3/4">↓</div>
+        <div class="lane-label lane-bg-muffin" style="grid-row:3/4">
+          <span class="lane-icon">🟣</span>
+          Muffin NBFC
+          <span class="lane-sub">LOS Owner + Primary Underwriting</span>
+        </div>
+        <div class="lane-label lane-bg-abc" style="grid-row:5/6">
+          <span class="lane-icon">🔵</span>
+          ABC Bank
+          <span class="lane-sub">Co-Lending Partner (80% Funder)</span>
+        </div>
+        <div class="lane-label lane-bg-reviewer" style="grid-row:7/8">
+          <span class="lane-icon">🧑‍⚖️</span>
+          Credit Reviewer(s)
+        </div>
 
-      <!-- Stage 2: Internal Dedupe (dual box, Muffin + ABC) — runs first, right after
-           Application Initiated, as an early gate before KYC/underwriting effort (FSD 5.2) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:4/5">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Internal Dedupe</div>
-          <div class="flow-box-sub">Layer 1: Muffin's own book (incl. existing co-lent accounts)</div>
+        <!-- Stage 1: Application Initiated (Customer) -->
+        <div class="sw-cell" style="grid-row:1/2; grid-column:2/3">
+          <div class="flow-box flow-box--customer">
+            <div class="flow-box-title">Application Initiated</div>
+            <div class="flow-box-sub">Customer applies via agent-assisted app or self-serve web/app</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-v" style="grid-row:4/5; grid-column:4/5">
-        ↓<span class="connector-v-label">bilateral check</span>
-      </div>
-      <div class="sw-cell" style="grid-row:5/6; grid-column:4/5">
-        <div class="flow-box flow-box--abc">
-          <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
-          <div class="flow-box-title">Layer 2: Bilateral API to ABC Bank</div>
-          <div class="flow-box-sub">Checks ABC's exposure outside this co-lending partnership</div>
-        </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:5/6">→</div>
+        <div class="connector-v" style="grid-row:2/3; grid-column:3/4"></div>
 
-      <!-- Stage 3-5: KYC, Bank Statement, Bureau Pull (Muffin) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:6/7">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">KYC</div>
-          <div class="flow-box-sub">Digital KYC (Aadhaar), KYC QC checks — on Muffin's LOS</div>
+        <!-- Stage 2: Internal Dedupe (dual box, Muffin + ABC) — runs first, right after
+             Application Initiated, as an early gate before KYC/underwriting effort (FSD 5.2) -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:4/5">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Internal Dedupe</div>
+            <div class="flow-box-sub">Layer 1: Muffin's own book (incl. existing co-lent accounts)</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:7/8">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:8/9">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Bank Statement</div>
-          <div class="flow-box-sub">Account Aggregator fetch + analysis</div>
+        <div class="connector-v" style="grid-row:4/5; grid-column:4/5">
+          <span class="connector-v-label">bilateral check</span>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:9/10">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:10/11">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Bureau Pull</div>
-          <div class="flow-box-sub">Experian credit report</div>
+        <div class="sw-cell" style="grid-row:5/6; grid-column:4/5">
+          <div class="flow-box flow-box--abc">
+            <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
+            <div class="flow-box-title">Layer 2: Bilateral API to ABC Bank</div>
+            <div class="flow-box-sub">Checks ABC's exposure outside this co-lending partnership</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:11/12">→</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:5/6"></div>
 
-      <!-- Stage 6: Score Card & Offer Generation (Muffin) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:12/13">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Score Card &amp; Offer Generation</div>
-          <div class="flow-box-annotation">Blended ROI: ABC Bank rate (80%) + Muffin NBFC rate (20%)</div>
+        <!-- Stage 3-5: KYC, Bank Statement, Bureau Pull (Muffin) -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:6/7">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">KYC</div>
+            <div class="flow-box-sub">Digital KYC (Aadhaar), KYC QC checks — on Muffin's LOS</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:13/14">→</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:7/8"></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:8/9">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Bank Statement</div>
+            <div class="flow-box-sub">Account Aggregator fetch + analysis</div>
+          </div>
+        </div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:9/10"></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:10/11">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Bureau Pull</div>
+            <div class="flow-box-sub">Experian credit report</div>
+          </div>
+        </div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:11/12"></div>
 
-      <!-- Stage 7: Application Review (branch) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:14/15">
-        <div class="decision-diamond">
-          <div class="decision-diamond-text">Loan amount within Muffin's delegated limit?</div>
+        <!-- Stage 6: Score Card & Offer Generation (Muffin) -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:12/13">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Score Card &amp; Offer Generation</div>
+            <div class="flow-box-annotation">Blended ROI: ABC Bank rate (80%) + Muffin NBFC rate (20%)</div>
+          </div>
         </div>
-      </div>
-      <div class="branch-connectors" style="grid-row:4/5; grid-column:14/15">
-        <div class="branch-connector yes">↓<span class="branch-label">Yes</span></div>
-        <div class="branch-connector no">↓<span class="branch-label">No</span></div>
-      </div>
-      <div class="sw-cell" style="grid-row:5/6; grid-column:14/15">
-        <div class="flow-box flow-box--abc flow-box--dashed">
-          <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
-          <div class="flow-box-title">ABC Bank Reviewer Pulled In</div>
-          <div class="flow-box-sub">Only on the "No" path — amount exceeds delegated limit</div>
-        </div>
-      </div>
-      <div class="connector-v" style="grid-row:6/7; grid-column:14/15">↓<span class="connector-v-label">to reviewer(s)</span></div>
-      <div class="sw-cell" style="grid-row:7/8; grid-column:14/15">
-        <div class="flow-box flow-box--reviewer">
-          <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span></div>
-          <div class="flow-box-title">Muffin Credit Reviewer Approves</div>
-          <div class="flow-box-sub">"Yes" path — within delegated limit, Muffin alone signs off</div>
-        </div>
-        <div class="flow-box flow-box--reviewer">
-          <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span><span class="lender-badge">ABC Bank</span></div>
-          <div class="flow-box-title">Joint Approval Required — Both Reviewers</div>
-          <div class="flow-box-sub">"No" path — above delegated limit, Muffin AND ABC Bank must both sign off</div>
-        </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:15/16">→</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:13/14"></div>
 
-      <!-- Stage 8-11: Document Docket, e-Sign, Bank Verification, e-NACH (Muffin) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:16/17">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Document Docket Generation</div>
-          <div class="flow-box-sub">Sanction Letter, KFS, T&amp;C, RPS</div>
+        <!-- Stage 7: Application Review (branch) — the delegated-approval decision, the
+             visual focal point of the origination flow -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:14/15">
+          <div class="decision-diamond-wrap">
+            <div class="decision-diamond">
+              <div class="decision-diamond-text">Loan amount within Muffin's delegated limit?</div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:17/18">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:18/19">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Document e-Sign</div>
-          <div class="flow-box-sub">Aadhaar OTP e-Sign via Digio</div>
+        <div class="branch-connectors" style="grid-row:4/5; grid-column:14/15">
+          <div class="branch-connector yes"><span class="branch-label">Yes</span></div>
+          <div class="branch-connector no"><span class="branch-label">No</span></div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:19/20">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:20/21">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Bank Account Verification</div>
-          <div class="flow-box-sub">Penny-drop via Karza</div>
+        <div class="sw-cell" style="grid-row:5/6; grid-column:14/15">
+          <div class="flow-box flow-box--abc flow-box--dashed">
+            <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
+            <div class="flow-box-title">ABC Bank Reviewer Pulled In</div>
+            <div class="flow-box-sub">Only on the "No" path — amount exceeds delegated limit</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:21/22">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:22/23">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">e-NACH Registration</div>
-          <div class="flow-box-sub">Mandate registered in favor of Muffin NBFC, on behalf of both lenders</div>
+        <div class="connector-v" style="grid-row:6/7; grid-column:14/15"><span class="connector-v-label">to reviewer(s)</span></div>
+        <div class="sw-cell" style="grid-row:7/8; grid-column:14/15">
+          <div class="flow-box flow-box--reviewer">
+            <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span></div>
+            <div class="flow-box-title">Muffin Credit Reviewer Approves</div>
+            <div class="flow-box-sub">"Yes" path — within delegated limit, Muffin alone signs off</div>
+          </div>
+          <div class="flow-box flow-box--reviewer">
+            <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span><span class="lender-badge">ABC Bank</span></div>
+            <div class="flow-box-title">Joint Approval Required — Both Reviewers</div>
+            <div class="flow-box-sub">"No" path — above delegated limit, Muffin AND ABC Bank must both sign off</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:23/24">→</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:15/16"></div>
 
-      <!-- Stage 12: Disbursement (dual leg merge) -->
-      <div class="sw-cell" style="grid-row:5/6; grid-column:24/25">
-        <div class="flow-box flow-box--abc">
-          <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
-          <div class="flow-box-title">ABC Bank Funds 80%</div>
+        <!-- Stage 8-11: Document Docket, e-Sign, Bank Verification, e-NACH (Muffin) -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:16/17">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Document Docket Generation</div>
+            <div class="flow-box-sub">Sanction Letter, KFS, T&amp;C, RPS</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-v" style="grid-row:4/5; grid-column:24/25">↑<span class="connector-v-label">merge</span></div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:24/25">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span></div>
-          <div class="flow-box-title">Muffin NBFC Funds 20%</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:17/18"></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:18/19">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Document e-Sign</div>
+            <div class="flow-box-sub">Aadhaar OTP e-Sign via Digio</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-v" style="grid-row:2/3; grid-column:24/25">↑<span class="connector-v-label">pooled a/c</span></div>
-      <div class="sw-cell" style="grid-row:1/2; grid-column:24/25">
-        <div class="flow-box flow-box--customer">
-          <div class="flow-box-title">Combined Disbursement to Customer</div>
-          <div class="flow-box-sub">Both legs funded into a pooled account, disbursed together</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:19/20"></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:20/21">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Bank Account Verification</div>
+            <div class="flow-box-sub">Penny-drop via Karza</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:25/26">→</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:21/22"></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:22/23">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">e-NACH Registration</div>
+            <div class="flow-box-sub">Mandate registered in favor of Muffin NBFC, on behalf of both lenders</div>
+          </div>
+        </div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:23/24"></div>
 
-      <!-- Stage 13-14: Loan Booking, Ongoing Repayment (Muffin) -->
-      <div class="sw-cell" style="grid-row:3/4; grid-column:26/27">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Loan Booking</div>
-          <div class="flow-box-annotation">Two linked ledgers created: ABC Bank (80%) + Muffin NBFC (20%)</div>
+        <!-- Stage 12: Disbursement (dual leg merge) -->
+        <div class="sw-cell" style="grid-row:5/6; grid-column:24/25">
+          <div class="flow-box flow-box--abc">
+            <div class="flow-box-badges"><span class="lender-badge">ABC Bank</span></div>
+            <div class="flow-box-title">ABC Bank Funds 80%</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h" style="grid-row:3/4; grid-column:27/28">→</div>
-      <div class="sw-cell" style="grid-row:3/4; grid-column:28/29">
-        <div class="flow-box flow-box--muffin">
-          <div class="flow-box-title">Ongoing Repayment / Collections</div>
-          <div class="flow-box-sub">Muffin NBFC leads collections, on behalf of both lenders</div>
-          <div class="flow-box-annotation">Each repayment auto-split 80:20</div>
+        <div class="connector-v up" style="grid-row:4/5; grid-column:24/25"><span class="connector-v-label">merge</span></div>
+        <div class="sw-cell" style="grid-row:3/4; grid-column:24/25">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-badges"><span class="lender-badge secondary">Muffin NBFC</span></div>
+            <div class="flow-box-title">Muffin NBFC Funds 20%</div>
+          </div>
         </div>
-      </div>
-      <div class="connector-h wide" style="grid-row:3/4; grid-column:29/30">
-        <span>⇢</span>
-        <span class="connector-h-label">Ongoing</span>
-      </div>
+        <div class="connector-v up" style="grid-row:2/3; grid-column:24/25"><span class="connector-v-label">pooled a/c</span></div>
+        <div class="sw-cell" style="grid-row:1/2; grid-column:24/25">
+          <div class="flow-box flow-box--customer">
+            <div class="flow-box-title">Combined Disbursement to Customer</div>
+            <div class="flow-box-sub">Both legs funded into a pooled account, disbursed together</div>
+          </div>
+        </div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:25/26"></div>
 
-      <!-- Stage 15: Post-Disbursement Governance Events (always joint, spans Muffin + ABC) -->
-      <div class="governance-cluster">
-        <div class="governance-cluster-title">Post-Disbursement Governance Events</div>
-        <div class="governance-chips">
-          <span class="governance-chip">Reschedule</span>
-          <span class="governance-chip">Write-off</span>
-          <span class="governance-chip">Settlement</span>
+        <!-- Stage 13: Loan Booking (Muffin) — two SEPARATE systems now, synced via API,
+             not one platform with two internal ledgers -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:26/27">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Loan Booking</div>
+            <div class="flow-box-sub">Muffin NBFC ledger created (20%) — on the platform</div>
+          </div>
         </div>
-        <div class="governance-lane-tags">
-          <span class="lender-badge">ABC Bank</span>
-          <span class="lender-badge secondary">Muffin NBFC</span>
+        <div class="sync-connector" style="grid-row:4/9; grid-column:26/27">
+          <span class="sync-label-pill">Booking not marked Active until ABC Bank sync confirmed</span>
         </div>
-        <div class="governance-caption">Always requires joint sign-off — not subject to the delegated approval limit, regardless of loan amount.</div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:27/28"></div>
+
+        <!-- Stage 14: Ongoing Repayment / Collections (Muffin) -->
+        <div class="sw-cell" style="grid-row:3/4; grid-column:28/29">
+          <div class="flow-box flow-box--muffin">
+            <div class="flow-box-title">Ongoing Repayment / Collections</div>
+            <div class="flow-box-sub">Muffin NBFC leads collections, on behalf of both lenders</div>
+            <div class="flow-box-annotation">Each repayment auto-split 80:20</div>
+          </div>
+        </div>
+        <div class="sync-connector" style="grid-row:4/9; grid-column:28/29">
+          <span class="sync-label-pill">ABC Bank's 80% synced per repayment</span>
+        </div>
+        <div class="connector-h" style="grid-row:3/4; grid-column:29/30"></div>
+
+        <!-- Stage 14.5: DPD & NPA Classification (NEW) — the most regulatorily sensitive
+             sync point in the flow; deliberately the boldest card after the decision diamond -->
+        <div class="dpd-npa-cluster">
+          <div class="dpd-npa-cluster-title">DPD Computed Once <span style="font-weight:600; color:var(--color-text-secondary); font-size:10px">(shared repayment schedule)</span></div>
+          <div class="dpd-npa-branches">
+            <div class="dpd-npa-branch"><span class="lender-badge secondary">Muffin NBFC</span> Classifies independently on its own book</div>
+            <div class="dpd-npa-branch"><span class="lender-badge">ABC Bank</span> Classifies independently on its own book, per synced DPD</div>
+          </div>
+          <div class="dpd-npa-callout">⚡ NPA transitions synced near-real-time, not batch — regulatorily time-sensitive</div>
+        </div>
+
+        <div class="connector-h wide" style="grid-row:3/4; grid-column:31/32">
+          <span class="connector-h-label">Ongoing</span>
+        </div>
+
+        <!-- Stage 15: Post-Disbursement Governance Events (always joint, spans Muffin + ABC) -->
+        <div class="governance-cluster">
+          <div class="governance-cluster-title">Post-Disbursement Governance Events</div>
+          <div class="governance-chips">
+            <span class="governance-chip">Reschedule</span>
+            <span class="governance-chip">Write-off</span>
+            <span class="governance-chip">Settlement</span>
+          </div>
+          <div class="governance-lane-tags">
+            <span class="lender-badge">ABC Bank</span>
+            <span class="lender-badge secondary">Muffin NBFC</span>
+          </div>
+          <div class="governance-caption">Always requires joint sign-off — not subject to the delegated approval limit, regardless of loan amount.</div>
+          <div class="governance-caption">Muffin's share written off/settled locally; ABC Bank's share synced to their own Core Banking/LMS.</div>
+        </div>
+        <div class="sync-connector" style="grid-row:6/9; grid-column:32/33">
+          <span class="sync-label-pill">Write-off / settlement share synced to ABC Bank's system</span>
+        </div>
+
+        <!-- ABC Bank's own Core Banking / LMS — a fully separate system, not an internal ledger -->
+        <div class="external-system-panel">
+          <div class="external-system-header">
+            <span class="es-title">🏦 ABC Bank — Core Banking / LMS</span>
+            <span class="es-sub">External System · Synced via API</span>
+          </div>
+          <div class="external-system-body">
+            <div class="es-card">
+              <div class="es-card-title">Mirrored Loan Account Created</div>
+              <div class="es-card-sub">80% of principal, created on ABC Bank's own Core Banking/LMS via API sync</div>
+            </div>
+            <div class="es-card">
+              <div class="es-card-title">80% Ledger Updated Per Repayment</div>
+              <div class="es-card-sub">ABC Bank's share synced automatically each cycle</div>
+            </div>
+            <div class="es-card">
+              <div class="es-card-title">Independent NPA Classification</div>
+              <div class="es-card-sub">Classified on ABC Bank's own book, per synced DPD — near-real-time</div>
+            </div>
+            <div class="es-card">
+              <div class="es-card-title">Write-off / Settlement Synced</div>
+              <div class="es-card-sub">ABC Bank's share reflected here after joint sign-off</div>
+            </div>
+          </div>
+          <div class="external-system-footer">
+            <span class="reconciliation-pill">🔄 Ongoing reconciliation between the platform and ABC Bank's Core Banking/LMS across all synced events</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -261,7 +326,7 @@
     <div class="card-heading">Legend</div>
     <div class="swimlane-legend">
       <div class="legend-item">
-        <div class="legend-swatch" style="background:#f4eefb"></div>
+        <div class="legend-swatch" style="background:#f6f0fc"></div>
         <div>
           <div class="legend-text-title">Lane Tint — Muffin NBFC</div>
           <div class="legend-text-sub">Steps run on Muffin's LOS platform, including primary underwriting and collections.</div>
@@ -289,6 +354,27 @@
         </div>
       </div>
       <div class="legend-item">
+        <div class="legend-swatch" style="background:linear-gradient(155deg,#eef3fc,#f8f5ff); border:2px solid #0c3c8d"></div>
+        <div>
+          <div class="legend-text-title">Regulatory Focal Point</div>
+          <div class="legend-text-sub">Bold border + gentle pulse marks steps that are especially time-sensitive for RBI/IRAC compliance, like NPA classification sync.</div>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch external"></div>
+        <div>
+          <div class="legend-text-title">External System Panel</div>
+          <div class="legend-text-sub">ABC Bank's own Core Banking/LMS — a fully separate system synced via API, not just an internal ledger inside the platform.</div>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch sync-line"></div>
+        <div>
+          <div class="legend-text-title">Sync Connector</div>
+          <div class="legend-text-sub">Dashed navy line — an API sync event crossing from the platform into ABC Bank's own system, labeled with its trigger/condition.</div>
+        </div>
+      </div>
+      <div class="legend-item">
         <span class="lender-badge">ABC Bank</span>
         <div>
           <div class="legend-text-sub">Badge marks a box as owned or co-owned by ABC Bank.</div>
@@ -305,6 +391,43 @@
 </main>
 
 <footer class="app-footer">Demo data shown is entirely fictional — for product-design showcase purposes only.</footer>
+
+<script>
+(function () {
+  var scrollEl = document.getElementById('swimlaneScroll');
+  var progressFill = document.getElementById('swimlaneProgressFill');
+  var fadeLeft = document.getElementById('fadeLeft');
+  var fadeRight = document.getElementById('fadeRight');
+
+  function updateScrollUI() {
+    var max = scrollEl.scrollWidth - scrollEl.clientWidth;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (scrollEl.scrollLeft / max) * 100)) : 0;
+    progressFill.style.width = pct + '%';
+    fadeLeft.classList.toggle('visible', scrollEl.scrollLeft > 4);
+    fadeRight.classList.toggle('visible', scrollEl.scrollLeft < max - 4);
+  }
+  scrollEl.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI);
+  updateScrollUI();
+
+  // Reveal connectors as they scroll into the horizontal viewport
+  var revealSelectors = '.connector-h, .connector-v, .branch-connector, .sync-connector';
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSelectors));
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('drawn');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: scrollEl, threshold: 0.35 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('drawn'); });
+  }
+})();
+</script>
 
 </body>
 </html>

@@ -103,13 +103,24 @@ The persistent top bar has seven links:
   across four lanes: Customer/DSA Agent, Muffin NBFC (LOS owner + primary underwriting),
   ABC Bank (co-lending partner, 80% funder), and Credit Reviewer(s). Internal Dedupe runs
   right after Application Initiated (per FSD 5.2). The delegated-approval decision diamond
-  is the visual focal point — it branches to a Muffin-only reviewer approval, or escalates
-  into a **joint** Muffin + ABC Bank reviewer sign-off (per FSD 5.12 — both reviewers, not
-  ABC alone) — plus the merged Disbursement step (two funding legs into a pooled account),
-  and a distinctly styled "always joint sign-off" cluster for Reschedule/Write-off/Settlement
-  that spans both lender lanes regardless of loan amount. Built as a hand-coded CSS Grid
-  (no diagram library) so it's horizontally scrollable and pixel-editable; a legend at the
-  bottom explains the lane tints, the decision diamond, and the joint-approval styling.
+  is the primary visual focal point — a pulsing diamond that branches to a Muffin-only
+  reviewer approval, or escalates into a **joint** Muffin + ABC Bank reviewer sign-off (per
+  FSD 5.12 — both reviewers, not ABC alone) — plus the merged Disbursement step (two funding
+  legs into a pooled account). Reflects the market-standard co-lending architecture: ABC
+  Bank runs its **own separate Core Banking/LMS system** (not just an internal ledger on
+  Muffin's platform), kept in sync via API — modeled as a distinct, visually separate
+  "External System" panel at the bottom of the diagram, connected by dashed sync connectors
+  labeled with their trigger/condition (e.g. "Booking not marked Active until ABC Bank sync
+  confirmed"). Includes a second focal point, a bold **DPD & NPA Classification** card
+  (computed once on the shared schedule, then classified independently on each lender's own
+  book) with a pulsing "synced near-real-time, not batch" callout, since NPA-transition
+  timing is regulatorily sensitive. A distinctly styled "always joint sign-off" cluster
+  covers Reschedule/Write-off/Settlement regardless of loan amount, each noting that Muffin's
+  share is handled locally while ABC Bank's share syncs to their own system; a lightweight
+  reconciliation note ties it together. Built as a hand-coded CSS Grid (no diagram library)
+  with CSS-drawn connectors that animate in on scroll (IntersectionObserver, respects
+  `prefers-reduced-motion`), a horizontal scroll-progress bar, fade-edge scroll hints, and
+  hover-lift on every card; a legend at the bottom explains all of the above.
 - **Customer Journey** — a standalone page (`pages/customer-journey.html`, its own
   shareable URL, not part of the SPA) telling Priya Sharma's loan journey as a vertical
   scroll-story, from "Meet Priya" through Apply, Verify, KYC, a quiet "Behind the Scenes"

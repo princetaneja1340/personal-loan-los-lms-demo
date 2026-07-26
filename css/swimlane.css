@@ -1,15 +1,58 @@
 /* ==========================================================================
    Swimlane diagram — hand-built CSS Grid (no diagram library).
    Rows: Customer/DSA · connector · Muffin NBFC · connector · ABC Bank ·
-         connector · Credit Reviewer(s)
-   Columns: sticky lane-label, then 15 stage columns interleaved with
-         connector columns (arrow glyphs), with a wider detached connector
-         before the always-joint-approval governance cluster.
+         connector · Credit Reviewer(s) · sync channel · ABC Bank external
+         system panel (Core Banking / LMS).
+   Columns: sticky lane-label, then stage columns interleaved with connector
+         columns (arrow glyphs), with a wider detached connector before the
+         always-joint-approval governance cluster.
    ========================================================================== */
 
 .swimlane-page-header {
   margin-bottom: 22px;
 }
+
+/* ==========================================================================
+   Horizontal scroll progress bar
+   ========================================================================== */
+.swimlane-progress-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.swimlane-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6b2fb3, #0c3c8d);
+  transition: width 0.12s linear;
+}
+
+.swimlane-scroll-wrap {
+  position: relative;
+}
+
+.swimlane-fade-edge {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 56px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.swimlane-fade-edge.left {
+  left: 190px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
+  border-radius: 0;
+}
+.swimlane-fade-edge.right {
+  right: 1px;
+  background: linear-gradient(270deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
+}
+.swimlane-fade-edge.visible { opacity: 1; }
 
 .swimlane-scroll {
   overflow-x: auto;
@@ -17,13 +60,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .swimlane-grid {
   display: grid;
-  grid-template-columns: 190px repeat(13, 210px 40px) 210px 74px 250px;
-  grid-template-rows: 118px 52px 208px 60px 176px 52px 210px;
+  grid-template-columns: 190px repeat(13, 210px 40px) 210px 40px 260px 74px 260px;
+  grid-template-rows: 122px 56px 212px 64px 180px 56px 214px 64px 236px;
   min-width: max-content;
   position: relative;
 }
@@ -33,9 +76,18 @@
   grid-column: 1 / -1;
 }
 .lane-bg-customer { background: #f8f9fb; }
-.lane-bg-muffin { background: #f4eefb; }
+.lane-bg-muffin { background: #f6f0fc; }
 .lane-bg-abc { background: #eef3fc; }
 .lane-bg-reviewer { background: #fdf7ec; }
+.lane-bg-sync {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(12, 60, 141, 0.05),
+    rgba(12, 60, 141, 0.05) 8px,
+    rgba(12, 60, 141, 0.09) 8px,
+    rgba(12, 60, 141, 0.09) 16px
+  );
+}
 
 /* Sticky lane label, left edge */
 .lane-label {
@@ -51,7 +103,18 @@
   font-size: 13.5px;
   color: var(--color-text);
   border-right: 1px solid var(--color-border-strong);
+  box-shadow: 2px 0 6px -4px rgba(16, 24, 40, 0.15);
 }
+.lane-label::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.lane-label.lane-bg-muffin::before { background: #6b2fb3; }
+.lane-label.lane-bg-abc::before { background: #0c3c8d; }
+.lane-label.lane-bg-reviewer::before { background: #a5610a; }
+.lane-label.lane-bg-customer::before { background: var(--color-text-muted); }
 .lane-label .lane-icon { font-size: 18px; margin-bottom: 4px; }
 .lane-label .lane-sub {
   font-weight: 600;
@@ -72,43 +135,118 @@
 }
 .sw-cell.align-top { align-items: flex-start; padding-top: 14px; }
 
-/* Horizontal same-lane connector (arrow glyph in a connector column) */
+/* ==========================================================================
+   Connectors — drawn with CSS (line + arrowhead), revealed on scroll-into-view
+   ========================================================================== */
 .connector-h {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--color-border-strong);
-  font-size: 20px;
-  font-weight: 700;
+  position: relative;
 }
-.connector-h.wide { flex-direction: column; gap: 2px; color: var(--color-text-muted); }
+.connector-h::before {
+  content: '';
+  position: absolute;
+  left: 4px; right: 12px; top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, var(--color-border-strong), #b7c0cf);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.connector-h::after {
+  content: '';
+  position: absolute;
+  right: 7px; top: 50%;
+  width: 0; height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid #b7c0cf;
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.25s ease 0.4s;
+}
+.connector-h.drawn::before { transform: scaleX(1); }
+.connector-h.drawn::after { transform: translateY(-50%) scale(1); }
+
+.connector-h.wide {
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-text-muted);
+}
+.connector-h.wide::before {
+  background: repeating-linear-gradient(90deg, var(--color-text-muted) 0 5px, transparent 5px 10px);
+}
+.connector-h.wide::after { border-left-color: var(--color-text-muted); }
 .connector-h.wide .connector-h-label {
   font-size: 9.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.3px;
   white-space: nowrap;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
 }
 
-/* Vertical cross-lane connector (arrow glyph in a connector row) */
+/* Vertical cross-lane connector */
 .connector-v {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   height: 100%;
-  color: var(--color-border-strong);
-  font-size: 18px;
-  line-height: 1;
+  position: relative;
+  padding-top: 10px;
 }
+.connector-v::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 6px; bottom: 14px;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, var(--color-border-strong), #b7c0cf);
+  border-radius: 2px;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.connector-v::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 10px;
+  width: 0; height: 0;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #b7c0cf;
+  transform: scale(0);
+  transition: transform 0.25s ease 0.4s;
+}
+.connector-v.drawn::before { transform: scaleY(1); }
+.connector-v.drawn::after { transform: scale(1); }
+.connector-v.up::before { transform-origin: bottom; }
+.connector-v.up::after {
+  top: 10px; bottom: auto;
+  border-top: none;
+  border-bottom: 7px solid #b7c0cf;
+}
+.connector-v.up.drawn::before { transform: scaleY(1); }
 .connector-v .connector-v-label {
   font-size: 9.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  margin-top: 2px;
+  margin-top: auto;
+  margin-bottom: 4px;
   color: var(--color-text-muted);
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
 }
 
 /* Branch connectors (YES / NO) sharing one connector-row cell */
@@ -118,56 +256,138 @@
   align-items: flex-start;
   justify-content: center;
   height: 100%;
-  padding-top: 2px;
+  padding-top: 6px;
 }
 .branch-connector {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 17px;
-  line-height: 1;
+  position: relative;
+  width: 18px;
 }
+.branch-connector::before {
+  content: '';
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.branch-connector::after {
+  content: '';
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  opacity: 0;
+  transition: opacity 0.25s ease 0.35s;
+  margin-top: -1px;
+}
+.branch-connector.drawn::before { height: 20px; }
+.branch-connector.drawn::after { opacity: 1; }
+.branch-connector.yes::before { background: var(--color-success-text); }
+.branch-connector.yes::after { border-top: 7px solid var(--color-success-text); }
+.branch-connector.no::before { background: #6b2fb3; }
+.branch-connector.no::after { border-top: 7px solid #6b2fb3; }
 .branch-connector .branch-label {
   font-size: 9.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  margin-top: 2px;
+  margin-top: 3px;
 }
-.branch-connector.yes { color: var(--color-success-text); }
-.branch-connector.no { color: #6b2fb3; }
+.branch-connector.yes .branch-label { color: var(--color-success-text); }
+.branch-connector.no .branch-label { color: #6b2fb3; }
 
-/* Flow box — the core node component */
+/* Dashed "sync" connector — API sync between platform and ABC Bank's own system */
+.sync-connector {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 10px;
+}
+.sync-connector::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; bottom: 22px;
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(180deg, #0c3c8d 0 6px, transparent 6px 13px);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sync-connector::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 16px;
+  width: 0; height: 0;
+  margin-left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #0c3c8d;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.55s;
+}
+.sync-connector.drawn::before { transform: scaleY(1); }
+.sync-connector.drawn::after { opacity: 1; }
+.sync-label-pill {
+  background: #fff;
+  border: 1px solid #c7d4ea;
+  color: #0c3c8d;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 20px;
+  max-width: 175px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Flow box — the core node component
+   ========================================================================== */
 .flow-box {
   background: #fff;
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  padding: 10px 12px;
+  padding: 11px 13px;
   min-height: 60px;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 3px;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.flow-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -10px rgba(16, 24, 40, 0.25);
 }
 .flow-box--customer { border-left-color: var(--color-text-muted); }
 .flow-box--muffin { border-left-color: #6b2fb3; }
 .flow-box--abc { border-left-color: #0c3c8d; }
 .flow-box--reviewer { border-left-color: #a5610a; }
 .flow-box--dashed { border-style: dashed; box-shadow: none; background: rgba(255,255,255,0.6); }
+.flow-box--dashed:hover { box-shadow: 0 8px 18px -10px rgba(16, 24, 40, 0.2); }
 
 .flow-box-title {
-  font-weight: 700;
-  font-size: 12px;
+  font-weight: 750;
+  font-size: 13px;
   color: var(--color-text);
   line-height: 1.3;
+  letter-spacing: -0.1px;
 }
 .flow-box-sub {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--color-text-secondary);
-  line-height: 1.4;
+  line-height: 1.45;
+  font-weight: 450;
 }
 .flow-box-annotation {
   margin-top: 4px;
@@ -177,7 +397,7 @@
   border-radius: 6px;
   padding: 4px 7px;
   line-height: 1.4;
-  font-weight: 600;
+  font-weight: 650;
 }
 .flow-box-badges {
   display: flex;
@@ -190,34 +410,64 @@
   padding: 2px 7px;
 }
 
-/* Decision diamond */
+/* ==========================================================================
+   Decision diamond — the primary visual focal point
+   ========================================================================== */
+.decision-diamond-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.decision-diamond-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 16px;
+  background: var(--color-primary);
+  opacity: 0.14;
+  transform: rotate(45deg);
+  animation: swim-pulse-ring 2.6s ease-in-out infinite;
+}
 .decision-diamond {
-  width: 116px;
-  height: 116px;
-  min-width: 116px;
-  background: var(--color-primary-lighter);
-  border: 2px solid var(--color-primary);
-  border-radius: 10px;
+  width: 122px;
+  height: 122px;
+  min-width: 122px;
+  background: linear-gradient(155deg, var(--color-primary-lighter), #dce8ff);
+  border: 2.5px solid var(--color-primary);
+  border-radius: 12px;
   transform: rotate(45deg);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 8px 20px -8px rgba(12, 60, 141, 0.45);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.decision-diamond:hover {
+  box-shadow: 0 12px 26px -8px rgba(12, 60, 141, 0.55);
 }
 .decision-diamond-text {
   transform: rotate(-45deg);
   text-align: center;
   font-size: 10.5px;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   padding: 10px;
   line-height: 1.3;
   width: 92px;
 }
+@keyframes swim-pulse-ring {
+  0%, 100% { opacity: 0.14; transform: rotate(45deg) scale(1); }
+  50% { opacity: 0.28; transform: rotate(45deg) scale(1.08); }
+}
 
-/* Governance cluster — spans Muffin + connector + ABC lanes */
+/* ==========================================================================
+   Governance cluster — spans Muffin + connector + ABC lanes
+   ========================================================================== */
 .governance-cluster {
-  grid-column: 30 / 31;
+  grid-column: 32 / 33;
   grid-row: 3 / 6;
   margin: 14px 10px;
   border: 2px dashed #c98a1f;
@@ -229,6 +479,11 @@
   gap: 10px;
   justify-content: center;
   align-items: stretch;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.governance-cluster:hover {
+  box-shadow: 0 10px 22px -10px rgba(169, 122, 16, 0.4);
+  transform: translateY(-2px);
 }
 .governance-cluster-title {
   font-weight: 800;
@@ -252,11 +507,170 @@
 .governance-caption {
   font-size: 10.5px;
   color: #7a5410;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+.governance-caption + .governance-caption {
+  margin-top: -4px;
+  padding-top: 8px;
+  border-top: 1px dashed #e8c98a;
 }
 .governance-lane-tags {
   display: flex;
   gap: 4px;
+}
+
+/* ==========================================================================
+   DPD & NPA Classification — a regulatory focal point, prominent styling
+   ========================================================================== */
+.dpd-npa-cluster {
+  grid-column: 30 / 31;
+  grid-row: 3 / 6;
+  margin: 10px 8px;
+  border: 2.5px solid #0c3c8d;
+  background: linear-gradient(160deg, #eef3fc, #f8f5ff);
+  border-radius: var(--radius-lg);
+  padding: 15px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: center;
+  box-shadow: 0 10px 26px -10px rgba(12, 60, 141, 0.35);
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.dpd-npa-cluster:hover {
+  box-shadow: 0 14px 30px -10px rgba(12, 60, 141, 0.45);
+  transform: translateY(-2px);
+}
+.dpd-npa-cluster-title {
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--color-primary-dark);
+  line-height: 1.35;
+}
+.dpd-npa-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dpd-npa-branch {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+.dpd-npa-branch .lender-badge { flex-shrink: 0; margin-top: 1px; }
+.dpd-npa-callout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  border: 1px solid #f3bcb6;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+  animation: swim-callout-pulse 2.2s ease-in-out infinite;
+}
+@keyframes swim-callout-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 54, 44, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(192, 54, 44, 0); }
+}
+
+/* ==========================================================================
+   External System Panel — ABC Bank's own Core Banking / LMS
+   ========================================================================== */
+.external-system-panel {
+  grid-column: 26 / 33;
+  grid-row: 9 / 10;
+  margin: 8px 10px 16px;
+  border: 2px solid #0c3c8d;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 12px 30px -14px rgba(12, 60, 141, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.external-system-header {
+  background: linear-gradient(120deg, #0c3c8d, #123b7a 60%, #1a3a63);
+  color: #fff;
+  padding: 10px 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.external-system-header .es-title {
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+}
+.external-system-header .es-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.external-system-body {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.es-card {
+  flex: 1;
+  min-width: 150px;
+  background: #f6f8fc;
+  border: 1px solid #dbe4f3;
+  border-radius: 10px;
+  padding: 11px 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.es-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.es-card-title {
+  font-weight: 750;
+  font-size: 11.5px;
+  color: var(--color-primary-dark);
+  line-height: 1.3;
+}
+.es-card-sub {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.external-system-footer {
+  border-top: 1px dashed #c7d4ea;
+  padding: 9px 18px 12px;
+  display: flex;
+  justify-content: center;
+}
+.reconciliation-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed #8ea3c7;
+  color: #44577a;
+  background: #f6f8fc;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 10.5px;
+  font-weight: 650;
+  text-align: center;
 }
 
 /* Legend */
@@ -289,9 +703,37 @@
   background: var(--color-warning-bg);
   border: 2px dashed #c98a1f;
 }
+.legend-swatch.external {
+  background: repeating-linear-gradient(135deg, rgba(12,60,141,0.12), rgba(12,60,141,0.12) 4px, rgba(12,60,141,0.22) 4px, rgba(12,60,141,0.22) 8px);
+  border: 2px solid #0c3c8d;
+}
+.legend-swatch.sync-line {
+  background: repeating-linear-gradient(180deg, #0c3c8d 0 4px, transparent 4px 8px);
+  border-radius: 2px;
+  width: 3px;
+}
 .legend-text-title { font-weight: 700; font-size: 12.5px; color: var(--color-text); }
 .legend-text-sub { font-size: 11.5px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.5; }
 
 @media (max-width: 700px) {
   .swimlane-legend { grid-template-columns: 1fr; }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .connector-h::before, .connector-h::after,
+  .connector-v::before, .connector-v::after,
+  .branch-connector::before, .branch-connector::after,
+  .sync-connector::before, .sync-connector::after {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+  .decision-diamond-wrap::before,
+  .dpd-npa-callout {
+    animation: none;
+  }
+  .flow-box:hover, .governance-cluster:hover, .dpd-npa-cluster:hover, .es-card:hover {
+    transform: none;
+  }
 }
